@@ -14,7 +14,10 @@ html{scroll-behavior:smooth}
 .nav{display:flex;justify-content:space-around;background:#fff;border-radius:30px;padding:10px}
 .nav a{color:#23211E;text-decoration:none;font-weight:600}
 .hero,.banner{position:relative;overflow:hidden;border-radius:28px;padding:44px 26px;margin:16px 0}
-.hero{background:#E7E0D6}.banner{background:#5F6650}
+.hero{background:#E7E0D6;padding:20px 20px 16px}
+.hero div{font-size:1.8rem}.hero p{margin:6px 0 0;position:relative}
+.hero img{display:block;max-width:240px;margin:10px auto 0!important}
+.hero .btn{margin-top:8px;padding:6px 16px}.banner{background:#5F6650}
 .hero div,.banner div{position:relative;z-index:1;font-size:2.3rem;font-weight:700;line-height:1.15;color:#23211E}
 .banner div{color:#fff}
 .hero i,.banner i{position:absolute;border-radius:50%;animation:float 6s ease-in-out infinite}
@@ -67,17 +70,17 @@ def cards(items):
 
 html('<div id="home" class="nav">' + "".join(
     f'<a href="#{i.lower()}" target="_self">{i}</a>' for i in ["Home", "About", "Work", "Contact"]) + '</div>')
-html('<div class="hero"><i></i><div>Sakshi Neman<br>Data Portfolio</div>'
+html('<div class="hero"><i></i><div>Hi, I\'m Sakshi 👋</div><p>Turning messy data into clear stories ✨</p>'
      '<a class="btn" href="#work" target="_self">See my work</a>' + DASH + '</div>')
 html('<div class="banner"><i></i><div>Let\'s turn data into clear decisions!</div>'
      '<a class="btn" href="mailto:sakshineman192@gmail.com">Email me</a></div>')
 
 st.header("About me", anchor="about")
 st.write("B.E. graduate (2025) from Mumbai, looking for entry-level data roles.")
-cards([("🧹 Clean", "Excel, Power Query and Pandas"),
-       ("🔍 Analyse", "SQL and Python"),
-       ("📊 Present", "Power BI and Streamlit"),
-       ("🤖 AI tools", "ChatGPT, Claude, Gemini")])
+cards([("Clean", "Excel, Power Query and Pandas"),
+       ("Analyse", "SQL and Python"),
+       ("Present", "Power BI and Streamlit"),
+       ("AI tools", "ChatGPT, Claude, Gemini")])
 
 st.header("My work", anchor="work")
 for key, name, text in [
