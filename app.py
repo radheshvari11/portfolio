@@ -71,7 +71,7 @@ def cards(items):
 html('<div id="home" class="nav">' + "".join(
     f'<a href="#{i.lower()}" target="_self">{i}</a>' for i in ["Home", "About", "Work", "Contact"]) + '</div>')
 html('<div class="hero"><i></i><div>Hi, I\'m Sakshi</div><p>Turning messy data into clear stories</p>'
-     '<a class="btn" href="#work" target="_self">See my work</a>' + DASH + '</div>')
+     '' + DASH + '</div>')
 html('<div class="banner"><i></i><div>Let\'s turn data into clear decisions!</div>'
      '<a class="btn" href="mailto:sakshineman192@gmail.com">Email me</a></div>')
 
