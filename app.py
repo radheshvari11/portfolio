@@ -38,15 +38,26 @@ def art(body):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" rx="14" fill="#fff"/>{body}</svg>'
     return f'<img style="width:100%;position:relative;margin-top:18px" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
 
-# Dashboard picture: KPI tiles, bar chart and donut
-bars = "".join(f'<rect x="{22+i*30}" y="{160-h}" width="20" height="{h}" rx="3" fill="#5F6650"><animate attributeName="height" from="0" to="{h}" dur="1.2s"/><animate attributeName="y" from="160" to="{160-h}" dur="1.2s"/></rect>' for i, h in enumerate([35, 60, 48, 80, 95]))
-DASH = art("".join(f'<rect x="{16+i*100}" y="14" width="88" height="34" rx="6" fill="#E7E0D6"/><rect x="{26+i*100}" y="27" width="50" height="8" rx="4" fill="#23211E"/>' for i in range(3)) + bars +
-           '<circle cx="245" cy="112" r="38" fill="none" stroke="#E7E0D6" stroke-width="18"/><circle cx="245" cy="112" r="38" fill="none" stroke="#23211E" stroke-width="18" stroke-dasharray="150 239"/>')
+# Animated dashboard picture
+def loop(attr, values, dur):
+    return f'<animate attributeName="{attr}" values="{values}" dur="{dur}s" repeatCount="indefinite"/>'
 
-# Cleaning picture: messy rows on the left, neat rows on the right
-CLEAN = art("".join(f'<rect x="{18+x}" y="{28+i*28}" width="{w}" height="14" rx="4" fill="#C9BFB0"/>' for i, (x, w) in enumerate([(12, 80), (0, 55), (24, 90), (4, 40), (16, 70)])) +
-            '<path d="M140 90h36m-12-12 12 12-12 12" stroke="#23211E" stroke-width="6" fill="none"/>' +
-            "".join(f'<rect x="192" y="{28+i*28}" width="90" height="14" rx="4" fill="#5F6650"/><path d="M290 {35+i*28}l5 5 10-11" stroke="#23211E" stroke-width="3" fill="none"/>' for i in range(5)))
+COLORS = ["#F2A65A", "#E76F51", "#2A9D8F", "#E9C46A", "#6C63FF"]
+bars = "".join(
+    f'<rect x="{24+i*28}" y="{165-h}" width="18" height="{h}" rx="5" fill="{COLORS[i]}">'
+    + loop("height", f"{h};{h+22};{h}", 2 + i * 0.3) + loop("y", f"{165-h};{143-h};{165-h}", 2 + i * 0.3) + '</rect>'
+    for i, h in enumerate([28, 46, 36, 58, 70]))
+tiles = "".join(
+    f'<g><rect x="{16+i*100}" y="12" width="88" height="34" rx="10" fill="{c}"/><rect x="{28+i*100}" y="25" width="48" height="8" rx="4" fill="#fff"/>'
+    + f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="{2+i*0.5}s" repeatCount="indefinite"/></g>'
+    for i, c in enumerate(["#6C63FF", "#2A9D8F", "#E76F51"]))
+donut = ('<g><circle cx="248" cy="122" r="36" fill="none" stroke="#2A9D8F" stroke-width="18"/>'
+         '<circle cx="248" cy="122" r="36" fill="none" stroke="#F2A65A" stroke-width="18" stroke-dasharray="90 136"/>'
+         '<circle cx="248" cy="122" r="36" fill="none" stroke="#6C63FF" stroke-width="18" stroke-dasharray="50 176" stroke-dashoffset="-90"/>'
+         '<animateTransform attributeName="transform" type="rotate" from="0 248 122" to="360 248 122" dur="8s" repeatCount="indefinite"/></g>')
+line = ('<polyline points="24,92 60,76 96,84 132,62 172,70" fill="none" stroke="#E76F51" stroke-width="4" stroke-linecap="round" stroke-dasharray="180">'
+        + loop("stroke-dashoffset", "180;0;0;180", 4) + '</polyline>')
+DASH = art(tiles + bars + donut + line)
 
 def html(x):
     st.markdown(x, unsafe_allow_html=True)
@@ -59,7 +70,7 @@ html('<div id="home" class="nav">' + "".join(
 html('<div class="hero"><i></i><div>Sakshi Neman<br>Data Portfolio</div>'
      '<a class="btn" href="#work" target="_self">See my work</a>' + DASH + '</div>')
 html('<div class="banner"><i></i><div>Let\'s turn data into clear decisions!</div>'
-     '<a class="btn" href="mailto:sakshineman192@gmail.com">Email me</a>' + CLEAN + '</div>')
+     '<a class="btn" href="mailto:sakshineman192@gmail.com">Email me</a></div>')
 
 st.header("About me", anchor="about")
 st.write("B.E. graduate (2025) from Mumbai, looking for entry-level data roles.")
@@ -78,10 +89,10 @@ for key, name, text in [
         st.subheader(name)
         st.write(text)
         if key == "retail":
-            names = ["Overview", "Products", "Regions"]
-            for n, tab in enumerate(st.tabs(names), 1):
+            for n, title in enumerate(["Sales Overview", "Product Analysis", "Regional & Customer Analysis"], 1):
                 if os.path.exists(f"retail{n}.png"):
-                    tab.image(f"retail{n}.png")
+                    with st.expander(title):
+                        st.image(f"retail{n}.png")
         if key == "ecommerce" and DASHBOARD_URL:
             st.link_button("Open live dashboard", DASHBOARD_URL)
         if LINKS[key]:
