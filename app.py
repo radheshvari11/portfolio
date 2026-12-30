@@ -16,7 +16,7 @@ html{scroll-behavior:smooth}
 .hero,.banner{position:relative;overflow:hidden;border-radius:28px;padding:44px 26px;margin:16px 0}
 .hero{background:#E7E0D6;padding:20px 20px 16px}
 .hero div{font-size:1.8rem}.hero p{margin:6px 0 0;position:relative}
-.hero img{display:block;max-width:240px;margin:10px auto 0!important}
+.hero img{display:block;max-width:100%;margin:10px auto 0!important}
 .hero .btn{margin-top:8px;padding:6px 16px}.banner{background:#5F6650}
 .hero div,.banner div{position:relative;z-index:1;font-size:2.3rem;font-weight:700;line-height:1.15;color:#23211E}
 .banner div{color:#fff}
@@ -37,8 +37,8 @@ html{scroll-behavior:smooth}
 
 import base64
 
-def art(body):
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" rx="14" fill="#fff"/>{body}</svg>'
+def art(body, width=320):
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 180"><rect width="{width}" height="180" rx="14" fill="#fff"/>{body}</svg>'
     return f'<img style="width:100%;position:relative;margin-top:18px" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
 
 # Animated dashboard picture
@@ -60,7 +60,7 @@ donut = ('<g><circle cx="248" cy="122" r="36" fill="none" stroke="#2A9D8F" strok
          '<animateTransform attributeName="transform" type="rotate" from="0 248 122" to="360 248 122" dur="8s" repeatCount="indefinite"/></g>')
 line = ('<polyline points="24,92 60,76 96,84 132,62 172,70" fill="none" stroke="#E76F51" stroke-width="4" stroke-linecap="round" stroke-dasharray="180">'
         + loop("stroke-dashoffset", "180;0;0;180", 4) + '</polyline>')
-DASH = art(tiles + bars + donut + line)
+DASH = art(f'<g transform="translate(60 0)">{tiles + bars + donut + line}</g>', 440)
 
 def html(x):
     st.markdown(x, unsafe_allow_html=True)
@@ -70,7 +70,7 @@ def cards(items):
 
 html('<div id="home" class="nav">' + "".join(
     f'<a href="#{i.lower()}" target="_self">{i}</a>' for i in ["Home", "About", "Work", "Contact"]) + '</div>')
-html('<div class="hero"><i></i><div>Hi, I\'m Sakshi 👋</div><p>Turning messy data into clear stories ✨</p>'
+html('<div class="hero"><i></i><div>Hi, I\'m Sakshi</div><p>Turning messy data into clear stories</p>'
      '<a class="btn" href="#work" target="_self">See my work</a>' + DASH + '</div>')
 html('<div class="banner"><i></i><div>Let\'s turn data into clear decisions!</div>'
      '<a class="btn" href="mailto:sakshineman192@gmail.com">Email me</a></div>')
